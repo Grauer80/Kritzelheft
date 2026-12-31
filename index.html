@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Spiele-Block – Wizard, Flip 7, Catan, Skip-Bo & UNO</title>
+  <title>Kritzelheft – Wizard, Flip 7, Catan, Skip-Bo & UNO</title>
   <!-- PWA Meta-Tags für Android (Chrome) & iOS/iPadOS (Safari) -->
   <meta name="theme-color" content="#070b14">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Spiele-Block">
+  <meta name="apple-mobile-web-app-title" content="Kritzelheft">
   <link rel="icon" type="image/jpeg" href="App-Icon.jpeg">
   <link id="pwa-apple-icon" rel="apple-touch-icon" href="App-Icon.jpeg">
   <link id="pwa-manifest-link" rel="manifest" href="">
@@ -70,7 +70,7 @@
           class="hidden px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold transition active:scale-95 no-select shrink-0">
           ← Spiele
         </button>
-        <h1 class="font-serif text-lg sm:text-xl font-bold text-gold-400 truncate">Spiele-Block</h1>
+        <h1 class="font-serif text-lg sm:text-xl font-bold text-gold-400 truncate">Kritzelheft</h1>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
         <button id="btn-header-history" type="button" onclick="openStatsView()" title="Statistik / Rangliste"
@@ -1507,15 +1507,7 @@
       '#3b82f6', '#facc15', '#06b6d4', '#84cc16', '#14b8a6'
     ];
 
-    const DEFAULT_PLAYER_POOL = [
-      { name: 'Abigail', color: '#a855f7' },
-      { name: 'Bea', color: '#10b981' },
-      { name: 'Christian', color: '#f97316' },
-      { name: 'Josephine', color: '#f472b6' },
-      { name: 'Oma', color: '#ef4444' },
-      { name: 'Samuel', color: '#3b82f6' },
-      { name: 'Vahideh', color: '#facc15' }
-    ];
+    const DEFAULT_PLAYER_POOL = [];
 
     let playerPool = [];
     let selectedPlayers = [];
@@ -1574,8 +1566,8 @@
       try {
         const iconUrl = new URL('App-Icon.jpeg', window.location.href).href;
         const manifest = {
-          name: 'Spiele-Block',
-          short_name: 'Spiele-Block',
+          name: 'Kritzelheft',
+          short_name: 'Kritzelheft',
           description: 'Punkteblock & Statistik für Wizard, Flip 7, Catan, Skip-Bo und UNO',
           start_url: window.location.href,
           display: 'standalone',
@@ -1797,7 +1789,7 @@
 
     function loadPlayerPool() {
       const saved = loadJsonStorage(PLAYER_POOL_KEY, null);
-      playerPool = saved && saved.length ? saved : DEFAULT_PLAYER_POOL.map(p => ({ ...p }));
+      playerPool = Array.isArray(saved) ? saved : DEFAULT_PLAYER_POOL.map(p => ({ ...p }));
     }
     function loadGameHistory() { gameHistory = loadJsonStorage(HISTORY_KEY, []); }
     function loadF7History() { f7History = loadJsonStorage(F7_HISTORY_KEY, []); }
